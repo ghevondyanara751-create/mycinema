@@ -1,0 +1,5 @@
+{
+  "name": "CineStream",
+  "description": "A production-ready movie and TV series streaming platform with user accounts, content management, and optimized video playback.",
+  "requestFramePermissions": []
+}
