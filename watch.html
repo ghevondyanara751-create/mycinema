@@ -3,25 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Դիտել Ֆիլմը</title>
+    <title>Kinser Player</title>
     <style>
-        body { margin: 0; padding: 0; background: #000; height: 100vh; display: flex; align-items: center; justify-content: center; }
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
         iframe { width: 100%; height: 100%; border: none; }
     </style>
 </head>
 <body>
-    <iframe id="movie-player" allowfullscreen></iframe>
+    <iframe id="player" allowfullscreen></iframe>
 
     <script>
-        // Վերցնում ենք ֆիլմի ID-ն հասցեից
         const params = new URLSearchParams(window.location.search);
         const movieId = params.get('id');
-        
         if (movieId) {
-            // Օգտագործում ենք Kinser-ը՝ TMDB ID-ով
-            document.getElementById('movie-player').src = `https://kinser.top/embed/tmdb/${movieId}`;
+            // Հղումը ուղղված է դեպի Kinser-ի պաշտոնական էմբեդ սերվերը
+            document.getElementById('player').src = `https://kinser.top/embed/tmdb/${movieId}`;
         } else {
-            document.body.innerHTML = "<h2 style='color:white;'>Ֆիլմը չի գտնվել</h2>";
+            document.body.innerHTML = "<h2 style='color:white; text-align:center;'>Ֆիլմի ID-ն բացակայում է</h2>";
         }
     </script>
 </body>
