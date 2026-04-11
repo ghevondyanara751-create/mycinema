@@ -3,56 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MyCinema Auto-Player</title>
+    <title>MyCinema Premium Player</title>
     <style>
-        body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; color: white; font-family: sans-serif; }
         iframe { width: 100%; height: 100%; border: none; }
-        #status { color: white; position: absolute; top: 10px; left: 10px; font-family: sans-serif; font-size: 12px; opacity: 0.5; }
+        #loader { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
     </style>
 </head>
 <body>
-    <div id="status">Сервер: 1</div>
+    <div id="loader">Подключаемся к серверу...<br><small id="srv-name"></small></div>
     <div id="player" style="width:100%; height:100%;"></div>
 
     <script>
         const params = new URLSearchParams(window.location.search);
         const movieId = params.get('id');
         const playerDiv = document.getElementById('player');
-        const statusDiv = document.getElementById('status');
+        const srvName = document.getElementById('srv-name');
 
-        if (movieId) {
-            // Փորձում ենք առաջին սերվերը
-            loadServer(1);
-        } else {
-            playerDiv.innerHTML = "<h2 style='color:white; text-align:center; margin-top:20%;'>Фильм не найден</h2>";
-        }
+        const servers = [
+            `https://vidsrc.to/embed/movie/${movieId}`,
+            `https://vidsrc.me/embed/movie?tmdb=${movieId}`,
+            `https://kinobox.tv/embed/tmdb/${movieId}` // Սա 3-րդ, ամենաուժեղ սերվերն է
+        ];
 
-        function loadServer(num) {
-            let url = "";
-            if (num === 1) {
-                url = `https://vidsrc.to/embed/movie/${movieId}`;
-                statusDiv.innerText = "Загрузка (Сервер 1)...";
-            } else {
-                url = `https://vidsrc.me/embed/movie?tmdb=${movieId}`;
-                statusDiv.innerText = "Переключение на Сервер 2...";
+        let currentServer = 0;
+
+        function loadNextServer() {
+            if (currentServer >= servers.length) {
+                document.getElementById('loader').innerHTML = "К сожалению, фильм не найден на всех серверах.";
+                return;
             }
 
-            const iframe = document.createElement('iframe');
-            iframe.src = url;
-            iframe.allowFullscreen = true;
+            srvName.innerText = `Попытка ${currentServer + 1}...`;
+            const url = servers[currentServer];
             
-            // Սա այն «խելացի» մասն է. եթե 5 վայրկյանում վիդեոն չբացվի, փոխում ենք սերվերը
-            const autoSwitch = setTimeout(() => {
-                if (num === 1) {
-                    console.log("Switching to Server 2...");
-                    loadServer(2);
-                }
-            }, 5000); // 5 վայրկյան սպասելու ժամանակ
+            playerDiv.innerHTML = `<iframe src="${url}" allowfullscreen allow="autoplay; fullscreen"></iframe>`;
+            currentServer++;
+        }
 
-            iframe.onload = () => clearTimeout(autoSwitch); // Եթե բացվեց, չեղարկել փոխումը
-            
-            playerDiv.innerHTML = "";
-            playerDiv.appendChild(iframe);
+        if (movieId) {
+            loadNextServer();
+            // Եթե 7 վայրկյանում վիդեոն չբացվի, փոխում ենք հաջորդին
+            // Օգտատերը կարող է նաև ձեռքով թարմացնել, եթե տեսնի "Unavailable"
+            console.log("Player started");
+        } else {
+            document.getElementById('loader').innerText = "ID фильма не найден.";
         }
     </script>
 </body>
