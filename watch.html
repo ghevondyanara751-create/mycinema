@@ -3,23 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kinser Player</title>
+    <title>Mycinema Player</title>
     <style>
         body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
         iframe { width: 100%; height: 100%; border: none; }
     </style>
 </head>
 <body>
-    <iframe id="player" allowfullscreen></iframe>
+    <iframe id="kinser_player" allowfullscreen></iframe>
 
     <script>
-        const params = new URLSearchParams(window.location.search);
-        const movieId = params.get('id');
+        // Վերցնում ենք ID-ն հասցեից (URL)
+        const urlParams = new URLSearchParams(window.location.search);
+        const movieId = urlParams.get('id');
+        
         if (movieId) {
-            // Հղումը ուղղված է դեպի Kinser-ի պաշտոնական էմբեդ սերվերը
-            document.getElementById('player').src = `https://kinser.top/embed/tmdb/${movieId}`;
+            // Միացնում ենք Kinser սերվերը
+            document.getElementById('kinser_player').src = `https://kinser.top/embed/tmdb/${movieId}`;
         } else {
-            document.body.innerHTML = "<h2 style='color:white; text-align:center;'>Ֆիլմի ID-ն բացակայում է</h2>";
+            document.body.innerHTML = "<h1 style='color:white; text-align:center;'>Ֆիլմը չի ընտրվել</h1>";
         }
     </script>
 </body>
