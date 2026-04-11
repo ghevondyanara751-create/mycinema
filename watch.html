@@ -1,53 +1,27 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="hy">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MyCinema Premium Player</title>
+    <title>Դիտել Ֆիլմը</title>
     <style>
-        body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; color: white; font-family: sans-serif; }
+        body { margin: 0; padding: 0; background: #000; height: 100vh; display: flex; align-items: center; justify-content: center; }
         iframe { width: 100%; height: 100%; border: none; }
-        #loader { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
     </style>
 </head>
 <body>
-    <div id="loader">Подключаемся к серверу...<br><small id="srv-name"></small></div>
-    <div id="player" style="width:100%; height:100%;"></div>
+    <iframe id="movie-player" allowfullscreen></iframe>
 
     <script>
+        // Վերցնում ենք ֆիլմի ID-ն հասցեից
         const params = new URLSearchParams(window.location.search);
         const movieId = params.get('id');
-        const playerDiv = document.getElementById('player');
-        const srvName = document.getElementById('srv-name');
-
-        const servers = [
-            `https://vidsrc.to/embed/movie/${movieId}`,
-            `https://vidsrc.me/embed/movie?tmdb=${movieId}`,
-            `https://kinobox.tv/embed/tmdb/${movieId}` // Սա 3-րդ, ամենաուժեղ սերվերն է
-        ];
-
-        let currentServer = 0;
-
-        function loadNextServer() {
-            if (currentServer >= servers.length) {
-                document.getElementById('loader').innerHTML = "К сожалению, фильм не найден на всех серверах.";
-                return;
-            }
-
-            srvName.innerText = `Попытка ${currentServer + 1}...`;
-            const url = servers[currentServer];
-            
-            playerDiv.innerHTML = `<iframe src="${url}" allowfullscreen allow="autoplay; fullscreen"></iframe>`;
-            currentServer++;
-        }
-
+        
         if (movieId) {
-            loadNextServer();
-            // Եթե 7 վայրկյանում վիդեոն չբացվի, փոխում ենք հաջորդին
-            // Օգտատերը կարող է նաև ձեռքով թարմացնել, եթե տեսնի "Unavailable"
-            console.log("Player started");
+            // Օգտագործում ենք Kinser-ը՝ TMDB ID-ով
+            document.getElementById('movie-player').src = `https://kinser.top/embed/tmdb/${movieId}`;
         } else {
-            document.getElementById('loader').innerText = "ID фильма не найден.";
+            document.body.innerHTML = "<h2 style='color:white;'>Ֆիլմը չի գտնվել</h2>";
         }
     </script>
 </body>
