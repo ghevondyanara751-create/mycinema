@@ -4,24 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mycinema Player</title>
+    <script src="https://sad.adsgram.ai/js/adsgram-sdk.js"></script>
     <style>
         body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
         iframe { width: 100%; height: 100%; border: none; }
     </style>
 </head>
 <body>
-    <iframe id="kinser_player" allowfullscreen></iframe>
+    <iframe id="player" allowfullscreen></iframe>
 
     <script>
-        // Վերցնում ենք ID-ն հասցեից (URL)
-        const urlParams = new URLSearchParams(window.location.search);
-        const movieId = urlParams.get('id');
+        const params = new URLSearchParams(window.location.search);
+        const movieId = params.get('id');
         
+        // Քո Adsgram Block ID-ն
+        const AdController = window.Adsgram.init({ blockId: "50216" });
+
         if (movieId) {
-            // Միացնում ենք Kinser սերվերը
-            document.getElementById('kinser_player').src = `https://kinser.top/embed/tmdb/${movieId}`;
-        } else {
-            document.body.innerHTML = "<h1 style='color:white; text-align:center;'>Ֆիլմը չի ընտրվել</h1>";
+            // Նախ ցույց ենք տալիս գովազդը, հետո միացնում ֆիլմը Kinser-ով
+            AdController.show().then(() => {
+                document.getElementById('player').src = `https://kinser.top/embed/tmdb/${movieId}`;
+            }).catch(() => {
+                // Եթե գովազդը չբեռնվի, միանգամից միացնում ենք ֆիլմը
+                document.getElementById('player').src = `https://kinser.top/embed/tmdb/${movieId}`;
+            });
         }
     </script>
 </body>
