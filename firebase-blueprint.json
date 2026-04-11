@@ -1,0 +1,75 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profile",
+      "description": "User account information and preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "watchlist": { "type": "array", "items": { "type": "string" }, "description": "Array of movie IDs" },
+        "continueWatching": { 
+          "type": "array", 
+          "items": { 
+            "type": "object",
+            "properties": {
+              "movieId": { "type": "string" },
+              "progress": { "type": "number", "description": "Progress in seconds" },
+              "timestamp": { "type": "string", "format": "date-time" }
+            }
+          }
+        }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "content": {
+      "title": "Movie or Series",
+      "description": "Metadata for movies and TV series",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "type": { "type": "string", "enum": ["movie", "series"] },
+        "genres": { "type": "array", "items": { "type": "string" } },
+        "thumbnailUrl": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "trailerUrl": { "type": "string" },
+        "rating": { "type": "number" },
+        "releaseDate": { "type": "string", "format": "date" },
+        "duration": { "type": "string" },
+        "cast": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["title", "type", "thumbnailUrl", "videoUrl"]
+    },
+    "comments": {
+      "title": "Comment",
+      "description": "User comments on content",
+      "type": "object",
+      "properties": {
+        "contentId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contentId", "userId", "text"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "users",
+      "description": "User profiles"
+    },
+    "/content/{contentId}": {
+      "schema": "content",
+      "description": "Movies and series catalog"
+    },
+    "/content/{contentId}/comments/{commentId}": {
+      "schema": "comments",
+      "description": "Comments on specific content"
+    }
+  }
+}
